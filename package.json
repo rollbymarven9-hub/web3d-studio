@@ -1,0 +1,24 @@
+{
+  "name": "web3d-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Entorno de ingeniería web 3D para Claude Code y Hermes Agent: agentes, skills, servidores MCP y una demo de referencia.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "gate": "bash scripts/quality-gate.sh",
+    "gate:full": "LIGHTHOUSE=1 bash scripts/quality-gate.sh",
+    "gate:ci": "SOFTWARE_GL=1 LIGHTHOUSE=1 bash scripts/quality-gate.sh",
+    "env:check": "node scripts/check-env.mjs",
+    "mcp:test": "node scripts/mcp/smoke-test.mjs",
+    "skills:verify": "node scripts/vendor-skills.mjs verify",
+    "skills:sync": "node scripts/vendor-skills.mjs sync",
+    "new:site": "node scripts/new-site.mjs"
+  },
+  "devDependencies": {
+    "@playwright/mcp": "0.0.87",
+    "chrome-devtools-mcp": "1.16.0"
+  }
+}

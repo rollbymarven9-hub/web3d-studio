@@ -1,0 +1,45 @@
+{
+  "name": "orbe-atelier-demo",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build && node scripts/security-headers.mjs",
+    "preview": "node scripts/serve-out.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint",
+    "test:unit": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "test": "vitest run && playwright test --trace off",
+    "capture": "node scripts/capture.mjs",
+    "legibility": "node scripts/legibility.mjs",
+    "og": "node scripts/make-og.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@gsap/react": "^2.1.2",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.30",
+    "next": "16.5.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "three": "0.182.0"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "1.63.0",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@types/three": "0.182.0",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.2",
+    "playwright-core": "1.63.0",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5",
+    "vitest": "^5.1.2"
+  }
+}

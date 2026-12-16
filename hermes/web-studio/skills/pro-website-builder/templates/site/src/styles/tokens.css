@@ -1,0 +1,36 @@
+/* Design tokens — change the brand here, not in component CSS. */
+:root {
+  --bg: __BG__;
+  --fg: __FG__;
+  --accent: __ACCENT__;
+
+  /* Derived surfaces: mixed from bg/fg so any palette stays coherent. */
+  --bg-2: color-mix(in oklab, var(--bg) 92%, var(--fg));
+  --bg-3: color-mix(in oklab, var(--bg) 84%, var(--fg));
+  --line: color-mix(in oklab, var(--fg) 14%, transparent);
+  --muted: color-mix(in oklab, var(--fg) 62%, var(--bg));
+  --accent-ink: color-mix(in oklab, var(--accent) 12%, black);
+
+  --font-display: 'Bricolage Grotesque Variable', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Instrument Sans Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid type scale (min @ 360px → max @ 1440px). */
+  --step--1: clamp(0.82rem, 0.79rem + 0.14vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.2vw, 1.14rem);
+  --step-1: clamp(1.2rem, 1.1rem + 0.45vw, 1.5rem);
+  --step-2: clamp(1.5rem, 1.25rem + 1.1vw, 2.25rem);
+  --step-3: clamp(2.1rem, 1.5rem + 2.7vw, 3.9rem);
+  --step-4: clamp(2.7rem, 1.5rem + 5.4vw, 6.4rem);
+
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: clamp(2rem, 1.5rem + 2vw, 3.5rem);
+  --space-5: clamp(4rem, 2.5rem + 7vw, 9rem);
+
+  --gutter: clamp(1.25rem, 0.5rem + 3.5vw, 4rem);
+  --max: 82rem;
+  --radius: 1.25rem;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --nav-h: 4.25rem;
+}

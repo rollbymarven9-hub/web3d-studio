@@ -1,0 +1,81 @@
+{
+  "prueba": "Sesión no interactiva de Claude Code abierta en la raíz del proyecto; se lee su evento system/init",
+  "comando": "claude -p \"ok\" --output-format stream-json --verbose   (HOME aislado en una carpeta temporal)",
+  "fecha": "2026-12-16 07:28 UTC",
+  "claude_code": "2.1.348",
+  "cwd": "/home/user/web3d-studio",
+  "modo_permisos": "default",
+  "agentes_del_proyecto_cargados": [
+    "arquitecto-principal",
+    "director-creativo",
+    "especialista-animacion",
+    "especialista-ciberseguridad",
+    "ingeniero-3d",
+    "ingeniero-backend",
+    "ingeniero-devops",
+    "ingeniero-frontend",
+    "ingeniero-qa",
+    "ingeniero-rendimiento"
+  ],
+  "agentes_del_proyecto_ausentes": [],
+  "agentes_integrados": [
+    "claude",
+    "Explore",
+    "general-purpose",
+    "Plan",
+    "statusline-setup"
+  ],
+  "skills_del_proyecto_cargadas": [
+    "accesibilidad-wcag",
+    "animacion-scroll",
+    "arquitectura-web3d",
+    "control-calidad",
+    "depuracion-web3d",
+    "despliegue",
+    "direccion-visual",
+    "escena-3d",
+    "frontend-next",
+    "git-github",
+    "hero-cinematografico",
+    "integracion-apis",
+    "modelos-3d",
+    "nuevo-sitio-3d",
+    "prompts-y-briefs",
+    "protocolo-proyecto",
+    "pruebas-web",
+    "rendimiento-web",
+    "seguridad-web",
+    "seo-tecnico"
+  ],
+  "skills_del_proyecto_ausentes": [],
+  "skills_del_proyecto_como_comando": 20,
+  "servidores_mcp": [
+    {
+      "name": "playwright",
+      "status": "connected",
+      "source": "project"
+    },
+    {
+      "name": "chrome-devtools",
+      "status": "connected",
+      "source": "project"
+    },
+    {
+      "name": "pmndrs-docs",
+      "status": "connected",
+      "source": "project"
+    }
+  ],
+  "herramientas_por_origen": {
+    "integradas": 28,
+    "chrome-devtools": 37,
+    "playwright": 24,
+    "pmndrs-docs": 3
+  },
+  "herramienta_denegada_ausente": true,
+  "aviso_de_claude_code": "Ignoring 9 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects[\"/home/user/web3d-studio\"].hasTrustDialogAccepted: true in <carpeta temporal>/claudehome/.claude.json.",
+  "respuesta_del_modelo": "Listo. ¿Qué quieres que haga en Web3D Studio?\n\nPuedo, por ejemplo:\n- Crear un sitio nuevo (`npm run new:site -- <nombre>`).\n- Modificar la demo o un sitio existente.\n- Pasar el control de calidad (`npm run gate`).\n- Revisar arquitectura, seguridad o rendimiento.\n\nDime la tarea y empiezo.",
+  "turnos": 1,
+  "coste_estimado_usd": 0.0654419,
+  "nota": "La prueba hizo una llamada real al modelo con el uso del plan (sin excedente). No se pretendía: se esperaba que fallara por falta de credenciales."
+}

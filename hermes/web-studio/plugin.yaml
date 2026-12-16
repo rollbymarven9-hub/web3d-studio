@@ -1,0 +1,8 @@
+name: web-studio
+version: 1.0.0
+description: Build professional and 3D websites — scaffold a Vite project, extract scroll-hero frames, audit before launch
+author: web-studio
+provides_tools:
+  - web_studio_scaffold
+  - web_studio_extract_frames
+  - web_studio_audit

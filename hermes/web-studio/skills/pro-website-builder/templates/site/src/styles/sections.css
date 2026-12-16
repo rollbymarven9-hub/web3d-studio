@@ -1,0 +1,256 @@
+/* Nav */
+.nav {
+  position: fixed; inset: 0 0 auto 0; z-index: 50; height: var(--nav-h);
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: 0 var(--gutter);
+  transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s, transform 0.45s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+/* Once the page scrolls, anything can pass under the nav: the stage of a hero that is not
+   pinned, a bright photograph further down. Dense enough to keep the links readable over white
+   (measured: 3.27:1 at 78%). */
+.nav.is-stuck {
+  background: color-mix(in oklab, var(--bg) 92%, transparent);
+  backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  border-bottom-color: var(--line);
+}
+.nav.is-hidden { transform: translateY(-100%); }
+.nav__brand { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-display); font-weight: 600; font-size: var(--step-1); letter-spacing: -0.02em; }
+.nav__brand svg { width: 1.6rem; height: 1.6rem; color: var(--accent); }
+.nav__links { display: none; gap: 2rem; font-size: var(--step--1); color: var(--muted); }
+.nav__links a { padding: 0.5rem 0; transition: color 0.2s; }
+.nav__links a:hover { color: var(--fg); }
+@media (min-width: 52rem) { .nav__links { display: flex; } }
+
+/* Hero
+ *
+ * One markup, two layouts.
+ *
+ * Still (the default): ordinary content. Every beat is visible, one after another, and the
+ * canvas shows one composed frame behind the first screen. It is what a visitor gets without
+ * JavaScript, with reduced motion, on a screen too small to hold a beat, when WebGL or the
+ * frames fail, and with data-hero="static".
+ *
+ * Live: a pinned stage, one beat at a time, driven by scroll. Only inside the media query
+ * further down, which main.js also reads (LIVE_QUERY: keep the two identical), and only while
+ * main.js finds that every beat fits the stage; when one does not, it sets [data-still].
+ * A pinned stage cannot be scrolled: whatever does not fit in it can never be read.
+ */
+.hero { position: relative; }
+.hero__stage {
+  position: relative; overflow: hidden; overflow: clip;
+  display: grid; grid-template-rows: minmax(100vh, auto);
+  background:
+    radial-gradient(120% 90% at 78% 30%, color-mix(in oklab, var(--accent) 22%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 10% 90%, color-mix(in oklab, var(--accent) 10%, transparent), transparent 55%),
+    var(--bg);
+}
+@supports (height: 100svh) { .hero__stage { grid-template-rows: minmax(100svh, auto); } }
+/* The picture covers the first screen, whatever the height of the stage. */
+.hero__canvas, .hero__shade { position: absolute; inset: 0 0 auto; width: 100%; height: 100vh; height: 100svh; }
+.hero[data-hero='static'] .hero__canvas { display: none; }
+/* The copy leaves the object no room (three-hero.js, MIN_ROOM): it would sit under the nav and
+   behind the text, so it is not shown. The glows of the stage stay. */
+.hero__canvas { transition: opacity 0.4s var(--ease); }
+.hero[data-no-room] .hero__canvas { opacity: 0; }
+.hero__shade {
+  /* Behind the nav, which has no background of its own until the page scrolls. Dense for the
+     whole height of the nav, whatever the hero: a bright frame or a speck of dust drifting
+     behind a link stays under a tenth of its brightness, and the links keep their contrast. */
+  --nav-band: linear-gradient(to bottom, color-mix(in oklab, var(--bg) 92%, transparent) var(--nav-h), transparent calc(var(--nav-h) + 3.5rem));
+  pointer-events: none;
+  background:
+    var(--nav-band),
+    linear-gradient(to top, var(--bg) 0%, color-mix(in oklab, var(--bg) 55%, transparent) 32%, transparent 62%),
+    linear-gradient(to right, color-mix(in oklab, var(--bg) 70%, transparent), transparent 58%);
+}
+.hero__beat {
+  --beat-top: var(--space-4); --beat-bottom: var(--space-4);
+  position: relative; z-index: 2; align-self: end;
+  padding: var(--beat-top) var(--gutter) var(--beat-bottom);
+  max-width: min(100%, 62rem);
+  display: grid; gap: var(--space-3); justify-items: start;
+}
+.hero__beat[data-beat='0'] { --beat-top: calc(var(--nav-h) + 2rem); --beat-bottom: clamp(2.5rem, 9vh, 8rem); }
+/*
+ * The plate: a soft panel of the page colour behind the copy, so that reading never depends on
+ * what the canvas happens to draw there. It follows the copy, not the stage: it rises from
+ * just above the first line and ends with the column, so copy of any length stays covered.
+ * --plate-rise is how far above the first line it starts to show; three-hero.js keeps the
+ * object clear of its dense part.
+ */
+.hero__beat::before {
+  --plate-rise: 3.5rem;
+  --plate-down: linear-gradient(to bottom,
+    transparent calc(var(--beat-top) - var(--plate-rise)),
+    rgb(0 0 0 / 0.14) calc(var(--beat-top) - var(--plate-rise) * 0.75),
+    rgb(0 0 0 / 0.5) calc(var(--beat-top) - var(--plate-rise) * 0.45),
+    rgb(0 0 0 / 0.86) calc(var(--beat-top) - var(--plate-rise) * 0.18),
+    #000 calc(var(--beat-top) - 0.25rem));
+  content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: color-mix(in srgb, var(--bg) 92%, transparent);
+  -webkit-mask-image: var(--plate-down); mask-image: var(--plate-down);
+}
+/* No plate where no picture is drawn: beats below the first screen, the static hero, an object
+   with no room, no JavaScript. */
+.hero__beat:not([data-beat='0'])::before,
+.hero[data-hero='static'] .hero__beat::before,
+.hero[data-no-room] .hero__beat::before { display: none; }
+@media (scripting: none) { .hero__beat::before { display: none; } }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.hero__scroll {
+  position: absolute; right: var(--gutter); bottom: 2rem; z-index: 2;
+  display: none; align-items: center; gap: 0.75rem;
+  font-size: var(--step--1); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+.hero__scroll span { width: 3rem; height: 1px; background: currentColor; transform-origin: left; animation: scrollcue 2.2s var(--ease) infinite; }
+@keyframes scrollcue { 0% { transform: scaleX(0); } 55% { transform: scaleX(1); } 100% { transform: scaleX(1); opacity: 0; } }
+
+/* Copy below the picture (every screen that is not wide, see the next block): the picture keeps
+   the top of the first screen for itself however long the copy is, and longer copy runs below
+   the fold. Not under 30rem of height (a phone on its side), where there is none to spare:
+   there three-hero.js drops the object instead ([data-no-room]). The live layout further down
+   overrides this: a pinned stage has to hold the whole beat. */
+@media (scripting: enabled) and (min-height: 30rem) and (not ((min-width: 55rem) and (min-aspect-ratio: 1/1))) {
+  :root:not([data-hero-still]) .hero:is([data-hero='three'], [data-hero='scrub']) .hero__beat[data-beat='0'] {
+    --beat-top: calc(var(--nav-h) + 2.25rem + 30svh); /* any browser that knows `scripting` knows svh */
+  }
+}
+
+/* Wide screens: copy in a column on the left, the object to its right. three-hero.js reads the
+   same query (WIDE_QUERY) to frame the object in the room the column leaves. */
+@media (min-width: 55rem) and (min-aspect-ratio: 1/1) {
+  .hero__beat { max-width: min(62%, 62rem); padding-right: 0; }
+  .hero__beat::before {
+    --plate-rise: 6rem;
+    --plate-across: linear-gradient(to right,
+      #000 calc(100% - 18vw), rgb(0 0 0 / 0.6) calc(100% - 14vw), rgb(0 0 0 / 0.25) calc(100% - 9vw),
+      rgb(0 0 0 / 0.06) calc(100% - 4vw), transparent);
+    right: -18vw;
+    -webkit-mask-image: var(--plate-down), var(--plate-across); mask-image: var(--plate-down), var(--plate-across);
+    -webkit-mask-composite: source-in; mask-composite: intersect;
+  }
+}
+
+/* Live. `scripting` keeps the pinned stage away from visitors without JavaScript; a browser
+   that does not know the feature gets the still layout too, in CSS and in main.js alike. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-height: 36rem) {
+  :root:not([data-hero-still]) .hero:is([data-hero='three'], [data-hero='scrub']):not([data-still]) {
+    height: 320vh;
+
+    .hero__stage { position: sticky; top: 0; height: 100vh; height: 100svh; grid-template-rows: minmax(0, 1fr); }
+    .hero__beat {
+      --beat-top: calc(var(--nav-h) + 2rem); --beat-bottom: clamp(2.5rem, 9vh, 8rem);
+      grid-area: 1 / 1;
+      opacity: 0; visibility: hidden; transform: translateY(24px);
+      transition: opacity 0.6s var(--ease), transform 0.8s var(--ease), visibility 0s 0.6s;
+    }
+    .hero__beat::before { display: block; }
+    .hero__beat.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+    @media (min-width: 52rem) { .hero__scroll { display: flex; } }
+  }
+}
+
+/* Proof strip */
+.proof { padding: var(--space-4) var(--gutter); border-block: 1px solid var(--line); display: grid; gap: var(--space-3); justify-items: center; }
+.proof__label { font-size: var(--step--1); color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+.proof__logos { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem clamp(1.5rem, 5vw, 4rem); font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; color: color-mix(in oklab, var(--fg) 55%, var(--bg)); }
+
+/* Sections */
+.section { padding: var(--space-5) var(--gutter); max-width: calc(var(--max) + 2 * var(--gutter)); margin-inline: auto; }
+.section--tight { padding-block: calc(var(--space-5) * 0.7); }
+.section__head { display: grid; gap: var(--space-2); margin-bottom: var(--space-4); }
+
+/* Work */
+.work { display: grid; gap: var(--space-3); }
+.work__card { display: grid; gap: var(--space-2); }
+.work__media {
+  aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; position: relative;
+  background:
+    radial-gradient(80% 80% at 30% 20%, hsl(var(--tone) 85% 62% / 0.85), transparent 60%),
+    radial-gradient(70% 90% at 85% 90%, hsl(calc(var(--tone) + 50) 80% 45% / 0.9), transparent 62%),
+    var(--bg-3);
+  background-size: 100% 130%; background-position: 50% calc(50% + var(--py, 0px));
+  transition: transform 0.7s var(--ease);
+}
+.work__card:hover .work__media { transform: scale(0.985); }
+.work__meta { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; flex-wrap: wrap; }
+.work__meta h3 { font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em; }
+.work__meta p { color: var(--muted); font-size: var(--step--1); }
+@media (min-width: 52rem) {
+  .work { grid-template-columns: 1fr 1fr; }
+  .work__card--wide { grid-column: 1 / -1; }
+  .work__card--wide .work__media { aspect-ratio: 21 / 9; }
+}
+
+/* Bento */
+.bento { display: grid; gap: var(--space-2); }
+.bento__cell {
+  background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: clamp(1.5rem, 1rem + 2vw, 2.5rem); display: grid; gap: 0.75rem; align-content: end; min-height: 14rem;
+  transition: border-color 0.3s, background 0.3s;
+}
+.bento__cell:hover { border-color: color-mix(in oklab, var(--accent) 55%, transparent); background: var(--bg-3); }
+.bento__cell h3 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.025em; line-height: 1.1; }
+.bento__cell p { color: var(--muted); max-width: 40ch; }
+.bento__num { font-size: var(--step--1); color: var(--accent); font-weight: 600; letter-spacing: 0.1em; align-self: start; }
+.bento__cell--stat { align-content: center; background: transparent; }
+.stat { display: grid; gap: 0.25rem; }
+.stat span { font-family: var(--font-display); font-size: var(--step-4); font-weight: 600; letter-spacing: -0.04em; line-height: 1; color: var(--fg); font-variant-numeric: tabular-nums; }
+.stat small { color: var(--muted); font-size: var(--step--1); }
+@media (min-width: 52rem) {
+  .bento { grid-template-columns: repeat(6, 1fr); }
+  .bento__cell { grid-column: span 2; }
+  .bento__cell--lg { grid-column: span 4; grid-row: span 2; min-height: 22rem; }
+  .bento__cell--stat { grid-column: span 3; }
+}
+
+/* Steps */
+.steps { display: grid; gap: 0; border-top: 1px solid var(--line); }
+.steps li { display: grid; grid-template-columns: 3.5rem 1fr; gap: 0.25rem 1rem; padding: var(--space-3) 0; border-bottom: 1px solid var(--line); }
+.steps span { grid-row: span 2; color: var(--accent); font-weight: 600; font-size: var(--step--1); letter-spacing: 0.1em; padding-top: 0.4rem; }
+.steps h3 { font-family: var(--font-display); font-size: var(--step-2); font-weight: 600; letter-spacing: -0.025em; }
+.steps p { color: var(--muted); max-width: 52ch; }
+@media (min-width: 52rem) {
+  .steps li { grid-template-columns: 6rem 18rem 1fr; align-items: baseline; }
+  .steps span { grid-row: auto; }
+}
+
+/* Quote */
+.quote blockquote { display: grid; gap: var(--space-3); max-width: 60rem; }
+.quote p { font-family: var(--font-display); font-size: var(--step-3); font-weight: 500; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+.quote footer { color: var(--muted); font-size: var(--step-0); }
+.quote strong { color: var(--fg); font-weight: 600; }
+
+/* FAQ */
+.faq { border-top: 1px solid var(--line); max-width: 56rem; }
+.faq details { border-bottom: 1px solid var(--line); }
+.faq summary {
+  cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+  padding: 1.35rem 0; font-family: var(--font-display); font-size: var(--step-1); font-weight: 600; letter-spacing: -0.02em;
+}
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; font-weight: 400; font-size: 1.6em; line-height: 0.6; color: var(--accent); transition: transform 0.35s var(--ease); }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { color: var(--muted); padding: 0 0 1.5rem; max-width: 58ch; }
+
+/* CTA */
+.cta { padding: var(--space-5) var(--gutter); }
+.cta__inner {
+  max-width: var(--max); margin-inline: auto; border-radius: calc(var(--radius) * 1.6);
+  padding: clamp(2.5rem, 1.5rem + 6vw, 7rem) clamp(1.5rem, 1rem + 4vw, 5rem);
+  display: grid; gap: var(--space-3); justify-items: start;
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--accent) 38%, transparent), transparent 60%),
+    var(--bg-2);
+  border: 1px solid var(--line);
+}
+
+/* Footer */
+.footer {
+  padding: var(--space-4) var(--gutter); border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem;
+  color: var(--muted); font-size: var(--step--1);
+}
+.footer nav { display: flex; gap: 1.5rem; }
+.footer a:hover { color: var(--fg); }

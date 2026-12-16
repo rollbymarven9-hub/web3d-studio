@@ -1,0 +1,274 @@
+@import "tailwindcss";
+@import "./theme.css";
+@import "./story.css";
+
+@layer base {
+  html {
+    background-color: var(--color-ink);
+    color-scheme: dark;
+    /* Anchor targets stop below the fixed header (Lenis honours this too). */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    min-height: 100svh;
+    overflow-x: clip;
+    background-color: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 380;
+    font-optical-sizing: auto;
+    letter-spacing: -0.022em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background-color: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-brass-bright);
+    outline-offset: 3px;
+  }
+
+  main:focus {
+    outline: none;
+  }
+
+  /* Recommended Lenis rules (smooth scrolling is only active without reduced motion). */
+  html.lenis,
+  html.lenis body {
+    height: auto;
+  }
+
+  .lenis.lenis-stopped {
+    overflow: clip;
+  }
+
+  .lenis.lenis-smooth [data-lenis-prevent] {
+    overscroll-behavior: contain;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 100;
+    padding: 0.7rem 1.1rem;
+    border-radius: 999px;
+    background: var(--color-bone);
+    color: var(--color-ink);
+    font-size: 0.9rem;
+    font-weight: 600;
+    translate: 0 -250%;
+    transition: translate 0.2s ease;
+  }
+
+  .skip-link:focus-visible {
+    translate: 0 0;
+  }
+
+  .site-header {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    border-bottom: 1px solid transparent;
+    transition:
+      translate 0.55s var(--ease-expo),
+      background-color 0.4s ease,
+      border-color 0.4s ease;
+  }
+
+  /*
+   * Once the page scrolls, anything can pass under the header: a button, a light card, a large
+   * heading. The background is dense so that the links do not depend on what is behind them
+   * (measured over white: docs/informes/evidencia/legibilidad-heroe.md, from the repository root).
+   */
+  .site-header[data-scrolled='true'] {
+    border-color: var(--color-line);
+    background-color: rgb(11 9 7 / 0.92);
+    backdrop-filter: blur(14px) saturate(1.2);
+  }
+
+  .site-header[data-hidden='true'] {
+    translate: 0 -100%;
+  }
+
+  /* Never hide the header from someone tabbing through it. */
+  .site-header:focus-within {
+    translate: 0 0;
+  }
+
+  .nav-link {
+    background: linear-gradient(currentColor, currentColor) no-repeat 0 100% / 0 1px;
+    padding-block: 0.35rem;
+    transition:
+      background-size 0.45s var(--ease-expo),
+      color 0.3s ease;
+  }
+
+  .nav-link:hover {
+    background-size: 100% 1px;
+    color: var(--color-bone);
+  }
+
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0 1.4rem;
+    border-radius: 999px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition:
+      background-color 0.3s ease,
+      border-color 0.3s ease,
+      color 0.3s ease,
+      scale 0.3s var(--ease-expo);
+  }
+
+  .button:active {
+    scale: 0.97;
+  }
+
+  .button-solid {
+    background: var(--color-brass);
+    color: var(--color-ink);
+  }
+
+  .button-solid:hover {
+    background: var(--color-brass-bright);
+  }
+
+  .button-outline {
+    padding: 0 1.1rem;
+    border: 1px solid rgb(241 233 218 / 0.34);
+    color: var(--color-bone);
+    font-size: 0.875rem;
+  }
+
+  .button-outline:hover {
+    border-color: var(--color-brass);
+    color: var(--color-brass-bright);
+  }
+
+  .button-quiet {
+    padding: 0 0.5rem;
+    color: var(--color-bone);
+    text-decoration: underline;
+    text-decoration-color: rgb(241 233 218 / 0.38);
+    text-underline-offset: 0.4em;
+  }
+
+  .button-quiet:hover {
+    text-decoration-color: var(--color-brass);
+  }
+
+  .section {
+    padding-block: clamp(5rem, 11vw, 10.5rem);
+  }
+
+  .eyebrow {
+    color: var(--color-brass);
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 550;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  .card {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1.5rem, 2.4vw, 2.25rem);
+    border: 1px solid var(--color-line);
+    border-radius: 1.25rem;
+    background: linear-gradient(160deg, rgb(241 233 218 / 0.06), rgb(241 233 218 / 0.012));
+  }
+
+  /* Pointer-following glow; --mx / --my are set by MotionRoot on [data-spotlight]. */
+  .card::before,
+  .commission::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(24rem circle at var(--mx, 50%) var(--my, -30%), rgb(219 169 74 / 0.17), transparent 62%);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+
+  .card:hover::before,
+  .commission:hover::before {
+    opacity: 1;
+  }
+
+  .stat {
+    display: flex;
+    align-items: baseline;
+    gap: 0.4rem;
+    color: var(--color-bone);
+    font-family: var(--font-display);
+    font-size: clamp(3.25rem, 2rem + 4vw, 5.5rem);
+    font-variant-numeric: lining-nums tabular-nums;
+    letter-spacing: -0.03em;
+    line-height: 0.95;
+  }
+
+  .stat-affix {
+    color: var(--color-brass);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 550;
+    letter-spacing: 0.04em;
+    line-height: 1;
+  }
+
+  .blueprint {
+    align-self: center;
+    width: min(100%, 17.5rem);
+    color: var(--color-brass);
+  }
+
+  .blueprint [data-draw] {
+    stroke-dasharray: 1;
+  }
+
+  .commission {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(3.5rem, 9vw, 8rem) 1.5rem;
+    border: 1px solid var(--color-line);
+    border-radius: 2rem;
+    background:
+      radial-gradient(60% 80% at 50% 118%, rgb(219 169 74 / 0.24), transparent 70%),
+      linear-gradient(180deg, rgb(241 233 218 / 0.045), transparent);
+    text-align: center;
+  }
+
+  .commission > * {
+    position: relative;
+  }
+}

@@ -1,0 +1,75 @@
+# Plantilla de integración continua. NO ESTÁ ACTIVA.
+#
+# Para activarla, y solo cuando el usuario lo autorice: copiarla a .github/workflows/quality.yml.
+# Nunca se ha ejecutado en GitHub Actions: su primera ejecución es una prueba, no una garantía.
+#
+# Qué hace: valida el entorno de Claude Code (scripts/check-env.mjs) y pasa el control de calidad
+# de la app: tipos, lint, pruebas unitarias, build, pruebas de navegador, npm audit y auditoría de
+# lanzamiento. Lighthouse queda fuera: en un runner sin GPU sus cifras no representan a un
+# dispositivo real.
+#
+# Para otro sitio, cambiar apps/demo por su carpeta en todo el archivo.
+#
+# Las acciones van fijadas por commit. Etiquetas y entradas comprobadas el 2026-12-16:
+#   actions/checkout         v7.0.1  3d3c42e5aac5ba805825da76410c181273ba90b1
+#   actions/setup-node       v7.2.0  8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+#   actions/upload-artifact  v7.0.2  cf430e030ddbb5b0abf93d22962f4752f3646cd9
+name: quality
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    # Sin SOFTWARE_GL: solo lo lee el paso de Lighthouse, que aquí no se ejecuta. Las pruebas de
+    # navegador ya arrancan Chromium con el rasterizador por software (playwright.config.ts).
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            apps/demo/package-lock.json
+
+      - name: Entorno de Claude Code
+        run: node scripts/check-env.mjs
+
+      - name: Dependencias de la app
+        working-directory: apps/demo
+        run: npm ci
+
+      - name: Navegador de Playwright
+        working-directory: apps/demo
+        run: npx playwright install --with-deps chromium
+
+      - name: Control de calidad
+        run: bash scripts/quality-gate.sh apps/demo
+
+      - name: Informes
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: quality-reports
+          path: |
+            apps/demo/test-results/quality-gate.md
+            apps/demo/test-results/gate-*.log
+            apps/demo/test-results/e2e.json
+          if-no-files-found: warn
+          retention-days: 14

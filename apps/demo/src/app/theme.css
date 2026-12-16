@@ -1,0 +1,54 @@
+/* Design tokens and custom variants. Imported by globals.css before any component styles. */
+
+@theme inline {
+  --font-display: var(--font-fraunces), "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, "Segoe UI", sans-serif;
+}
+
+@theme static {
+  --color-ink: #0b0907;
+  --color-ink-raised: #15110d;
+  --color-bone: #f1e9da;
+  --color-mute: #ada494;
+  --color-brass: #dba94a;
+  --color-brass-bright: #f3d594;
+  --color-ember: #ff9d57;
+  --color-line: rgb(241 233 218 / 0.14);
+
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --text-display: clamp(2.7rem, 1.45rem + 5.2vw, 5.75rem);
+  --text-display--line-height: 0.98;
+  --text-title: clamp(2rem, 1.3rem + 2.9vw, 3.6rem);
+  --text-title--line-height: 1.05;
+  --text-statement: clamp(1.85rem, 1.1rem + 3.2vw, 3.9rem);
+  --text-statement--line-height: 1.13;
+}
+
+/*
+ * `still`: the story is shown as ordinary stacked content instead of a scroll-driven stage.
+ * Four ways in, the first three without any JavaScript of the app:
+ *   - the visitor asked for reduced motion;
+ *   - the screen is too small for the stage: a full-screen stage cannot hold the tallest chapter
+ *     (a phone on its side, a narrow phone, a page zoomed to 200 %), and what does not fit a
+ *     sticky stage cannot be scrolled to. The same list is SMALL_STAGE in src/lib/story.ts,
+ *     and a unit test keeps the two identical. The sizes come from measuring the chapters
+ *     (docs/errores-conocidos.md);
+ *   - <html> carries no data-js: scripts are disabled, a chunk failed to load or the app did
+ *     not start in time (the boot guard in src/lib/boot.ts sets and withdraws the attribute);
+ *   - the component set data-mode="still" itself: no WebGL, Save-Data or a failure at runtime.
+ */
+@custom-variant still {
+  @media (prefers-reduced-motion: reduce) {
+    @slot;
+  }
+  @media (max-height: 25.99rem), (min-aspect-ratio: 23/20) and (max-width: 49.99rem), (max-aspect-ratio: 23/20) and (max-height: 33.99rem), (max-aspect-ratio: 23/20) and (max-width: 22.49rem) and (max-height: 38.49rem) {
+    @slot;
+  }
+  &:where(html:not([data-js]) *) {
+    @slot;
+  }
+  &:where([data-mode='still'], [data-mode='still'] *) {
+    @slot;
+  }
+}

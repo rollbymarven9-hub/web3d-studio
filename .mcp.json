@@ -1,0 +1,22 @@
+{
+  "mcpServers": {
+    "playwright": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/scripts/mcp/launch.mjs",
+        "playwright"
+      ]
+    },
+    "chrome-devtools": {
+      "command": "node",
+      "args": [
+        "${CLAUDE_PROJECT_DIR:-.}/scripts/mcp/launch.mjs",
+        "chrome-devtools"
+      ]
+    },
+    "pmndrs-docs": {
+      "type": "http",
+      "url": "https://docs.pmnd.rs/api/mcp"
+    }
+  }
+}

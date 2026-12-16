@@ -1,0 +1,33 @@
+# Dependencias
+node_modules/
+
+# Salida de compilación
+.next/
+out/
+*.tsbuildinfo
+next-env.d.ts
+
+# Informes de pruebas y del control de calidad
+test-results/
+playwright-report/
+.playwright-mcp/
+
+# Secretos y ajustes personales: nunca se versionan
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Vídeos y modelos originales, antes de optimizar
+source/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Sistema
+.DS_Store
+
+# Paquete de entrega generado al final de una sesión
+/web3d-studio.zip

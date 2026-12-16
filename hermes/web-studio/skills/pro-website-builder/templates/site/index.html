@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="__LANG__">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>__BRAND__ — __TAGLINE__</title>
+  <meta name="description" content="__DESCRIPTION__">
+  <meta name="theme-color" content="__BG__">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="__BRAND__ — __TAGLINE__">
+  <meta property="og:description" content="__DESCRIPTION__">
+  <meta property="og:image" content="./og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <script>
+    // If the site's own script cannot be loaded, the hero stays ordinary content (sections.css).
+    addEventListener('error', function (event) {
+      var target = event.target;
+      if (target && target.tagName === 'SCRIPT') document.documentElement.setAttribute('data-hero-still', '');
+    }, true);
+  </script>
+  <script type="module" src="/src/main.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav" data-nav>
+    <a class="nav__brand" href="#top" aria-label="__BRAND__ home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 12 50 22v20L32 52 14 42V22z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="32" r="5" fill="currentColor"/></svg>
+      <span>__BRAND__</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#features">Capabilities</a>
+      <a href="#process">Process</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn--small" href="#contact">Start a project</a>
+  </header>
+
+  <main id="main">
+    <!-- HERO — data-hero: "three" (real-time 3D) | "scrub" (pre-rendered frame sequence) | "static" -->
+    <section class="hero" id="top" data-hero="__HERO_MODE__">
+      <div class="hero__stage" data-hero-stage>
+        <canvas class="hero__canvas" data-hero-canvas aria-hidden="true"></canvas>
+        <div class="hero__shade" aria-hidden="true"></div>
+
+        <div class="hero__beat is-active" data-beat="0">
+          <p class="eyebrow">__EYEBROW__</p>
+          <h1 class="display">__TAGLINE__</h1>
+          <p class="lede">__DESCRIPTION__</p>
+          <div class="hero__actions">
+            <a class="btn" href="#contact">Start a project</a>
+            <a class="btn btn--ghost" href="#work">See the work</a>
+          </div>
+        </div>
+        <div class="hero__beat" data-beat="1">
+          <p class="eyebrow">01 — Craft</p>
+          <p class="display display--md">Every detail is considered, then considered again.</p>
+        </div>
+        <div class="hero__beat" data-beat="2">
+          <p class="eyebrow">02 — Result</p>
+          <p class="display display--md">Built to be remembered, engineered to convert.</p>
+        </div>
+
+        <div class="hero__scroll" aria-hidden="true"><span></span>Scroll</div>
+      </div>
+    </section>
+
+    <section class="proof" aria-label="Trusted by">
+      <p class="proof__label">Trusted by teams at</p>
+      <ul class="proof__logos">
+        <li>Northwind</li><li>Lumen</li><li>Halcyon</li><li>Vertex&nbsp;Labs</li><li>Orbital</li><li>Meridian</li>
+      </ul>
+    </section>
+
+    <section class="section" id="work">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Selected work</p>
+        <h2 class="title">Projects that moved the numbers.</h2>
+      </header>
+      <div class="work">
+        <article class="work__card work__card--wide" data-reveal>
+          <div class="work__media" data-parallax style="--tone: 28"></div>
+          <div class="work__meta"><h3>Atlas Mobility</h3><p>Launch site · +212% qualified leads</p></div>
+        </article>
+        <article class="work__card" data-reveal>
+          <div class="work__media" data-parallax style="--tone: 200"></div>
+          <div class="work__meta"><h3>Sora Skincare</h3><p>E-commerce · 3.9% → 6.4% conversion</p></div>
+        </article>
+        <article class="work__card" data-reveal>
+          <div class="work__media" data-parallax style="--tone: 320"></div>
+          <div class="work__meta"><h3>Kite Finance</h3><p>Product story · 41% longer sessions</p></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Capabilities</p>
+        <h2 class="title">One team, the whole build.</h2>
+      </header>
+      <div class="bento">
+        <article class="bento__cell bento__cell--lg" data-reveal>
+          <span class="bento__num">01</span>
+          <h3>Art direction</h3>
+          <p>A distinct visual language — type, colour, motion — designed around what makes the brand different.</p>
+        </article>
+        <article class="bento__cell" data-reveal>
+          <span class="bento__num">02</span>
+          <h3>3D &amp; motion</h3>
+          <p>Scroll-driven scenes that explain the product instead of decorating it.</p>
+        </article>
+        <article class="bento__cell" data-reveal>
+          <span class="bento__num">03</span>
+          <h3>Performance</h3>
+          <p>Fast on a mid-range phone. Green Core Web Vitals are part of the brief.</p>
+        </article>
+        <article class="bento__cell bento__cell--stat" data-reveal>
+          <p class="stat"><span data-count="98">0</span><small>Lighthouse performance, median</small></p>
+        </article>
+        <article class="bento__cell bento__cell--stat" data-reveal>
+          <p class="stat"><span data-count="35">0</span><small>days from kickoff to launch</small></p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="process">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">Process</p>
+        <h2 class="title">Four steps. No surprises.</h2>
+      </header>
+      <ol class="steps">
+        <li data-reveal><span>01</span><h3>Discover</h3><p>Goals, audience, and the one thing the page must make people do.</p></li>
+        <li data-reveal><span>02</span><h3>Direct</h3><p>Moodboard, type and colour system, hero concept, copy outline.</p></li>
+        <li data-reveal><span>03</span><h3>Build</h3><p>Production code, real content, motion tuned on real devices.</p></li>
+        <li data-reveal><span>04</span><h3>Launch</h3><p>QA, analytics, SEO, handover — then we measure and iterate.</p></li>
+      </ol>
+    </section>
+
+    <section class="section quote" aria-label="Testimonial">
+      <blockquote data-reveal>
+        <p>“They shipped in five weeks what our last agency could not ship in five months — and it looks better than the mockups.”</p>
+        <footer><strong>Maya Lindqvist</strong> · VP Marketing, Atlas Mobility</footer>
+      </blockquote>
+    </section>
+
+    <section class="section section--tight" id="faq">
+      <header class="section__head" data-reveal>
+        <p class="eyebrow">FAQ</p>
+        <h2 class="title">Good questions.</h2>
+      </header>
+      <div class="faq" data-reveal>
+        <details><summary>How long does a project take?</summary><p>Most sites launch in four to six weeks, depending on scope and how quickly content is approved.</p></details>
+        <details><summary>Will the 3D work on phones?</summary><p>Yes. Scenes adapt to device power, and visitors who prefer reduced motion get a still version.</p></details>
+        <details><summary>Can we edit the site ourselves?</summary><p>Yes. Content lives in plain HTML or your CMS of choice; we document everything at handover.</p></details>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="cta__inner" data-reveal>
+        <h2 class="display display--md">Have something worth launching?</h2>
+        <p class="lede">Tell us about it. We reply within one business day.</p>
+        <a class="btn btn--large" href="mailto:hello@example.com">hello@example.com</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>© __YEAR__ __BRAND__. All rights reserved.</p>
+    <nav aria-label="Footer"><a href="#top">Back to top</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  </footer>
+</body>
+</html>
